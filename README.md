@@ -13,21 +13,24 @@
 
 ## アーキテクチャ
 
-Google ADK (Agent Development Kit) の **SkillToolset** を採用し、3つのスキルで構成されています。
+Google ADK の **AgentTool** パターンを採用。root_agent が常に会話の主導権を持ち、分類・レポート生成を sub-agent に委譲します。
 
 ```
 社員 <--チャット--> root_agent (経営者AI)
                         |
-                        |-- executive-chat スキル     ... 経営者ペルソナでの対話
-                        |-- insight-classifier スキル ... 発言の分類・蓄積
-                        |-- report-generator スキル   ... 経営者向けレポート生成
+                        |-- AgentTool: classify_insight
+                        |   └── save_insight (FunctionTool)
+                        |
+                        |-- AgentTool: generate_executive_report
+                            ├── get_insights (FunctionTool)
+                            └── generate_report (FunctionTool)
 ```
 
-スキルは ADK Skills の段階的開示 (Progressive Disclosure) に基づき、必要なときだけロードされます。
-
-- **L1 (メタデータ)**: スキル名と説明 (~100 tokens) - 常時ロード
-- **L2 (指示)**: SKILL.md の本文 - スキル選択時にロード
-- **L3 (リソース)**: references/ や scripts/ - 必要時にロード
+**設計のポイント:**
+- root_agent が常に会話を主導 → 社員から見て一貫した経営者の人格
+- sub-agent はツールとして呼ばれるだけ → 会話体験を損なわない
+- 各 sub-agent のツール数が1-2個 → ツール選択の確実性が高い
+- データ操作は FunctionTool → 確定的に動作し、コンテキスト消費が少ない
 
 ## プロジェクト構成
 
@@ -35,29 +38,16 @@ Google ADK (Agent Development Kit) の **SkillToolset** を採用し、3つの�
 executive-bridge/
 ├── app/
 │   ├── __init__.py
-│   ├── agent.py                              # root_agent + SkillToolset + BuiltInCodeExecutor
-│   ├── .env                                  # API キー設定
-│   └── skills/
-│       ├── executive-chat/
-│       │   ├── SKILL.md                      # 対話ルール
-│       │   └── references/
-│       │       └── profile.md                # 経営者の理念・方針・人格
-│       ├── insight-classifier/
-│       │   ├── SKILL.md                      # 分類・保存ルール
-│       │   ├── scripts/
-│       │   │   └── save_insight.py           # インサイト保存
-│       │   └── references/
-│       │       └── categories.md             # 6カテゴリの定義
-│       └── report-generator/
-│           ├── SKILL.md                      # レポート生成ルール
-│           ├── scripts/
-│           │   ├── get_insights.py           # データ取得
-│           │   └── generate_report.py        # データ集約
-│           └── references/
-│               └── report-template.md        # レポートフォーマット
+│   ├── agent.py                # root_agent + AgentTool 定義
+│   ├── agents/
+│   │   ├── classifier.py      # 分類エージェント + save_insight
+│   │   └── reporter.py        # レポートエージェント + get_insights, generate_report
+│   ├── context/
+│   │   └── profile.md         # 経営者の理念・方針・人格
+│   └── .env                   # API キー設定
 ├── data/
-│   └── insights.json                         # 蓄積データ (自動生成)
-├── run_report.py                             # レポート生成 CLI
+│   └── insights.json          # 蓄積データ (自動生成)
+├── run_report.py              # レポート生成 CLI
 └── pyproject.toml
 ```
 
@@ -96,6 +86,12 @@ uv run adk web app
 
 ブラウザで http://127.0.0.1:8000 にアクセスし、`root_agent` を選択してチャットを開始します。
 
+### CLI チャット
+
+```bash
+uv run adk run app
+```
+
 ### レポート生成 CLI
 
 ```bash
@@ -121,7 +117,7 @@ uv run python run_report.py
 
 ### 経営者ペルソナの変更
 
-`app/skills/executive-chat/references/profile.md` を編集してください:
+`app/context/profile.md` を編集してください:
 
 - 経営者の氏名・経歴
 - 経営理念・ビジョン
@@ -131,16 +127,15 @@ uv run python run_report.py
 
 ### 分類カテゴリの変更
 
-`app/skills/insight-classifier/references/categories.md` を編集してカテゴリの追加・変更が可能です。
+`app/agents/classifier.py` の `CLASSIFIER_INSTRUCTION` を編集してカテゴリの追加・変更が可能です。
 
 ### レポートフォーマットの変更
 
-`app/skills/report-generator/references/report-template.md` を編集してレポート構成を変更できます。
+`app/agents/reporter.py` の `REPORTER_INSTRUCTION` を編集してレポート構成を変更できます。
 
 ## 技術スタック
 
 - **[Google ADK](https://adk.dev/)** - Agent Development Kit
-- **[SkillToolset](https://agentskills.io/)** - ADK Skills による段階的開示
+- **AgentTool** - sub-agent をツールとして呼び出すパターン
 - **Gemini 3 Flash** - LLM モデル
-- **BuiltInCodeExecutor** - スクリプト実行
 - **[uv](https://docs.astral.sh/uv/)** - Python パッケージマネージャー

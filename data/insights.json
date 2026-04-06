@@ -1,0 +1,92 @@
+[
+  {
+    "id": "c1abec41-b075-4eb7-8ede-f63fe43bdfc4",
+    "timestamp": "2026-04-06T22:15:42.599872",
+    "employee_id": "anonymous",
+    "employee_message": "AIを使った新規事業を立ち上げたいという提案。2025年度のAI活用推進戦略に合致する前向きな意思表示。",
+    "summary": "AIを活用した新規事業の立ち上げ提案。2025年度の戦略に沿った前向きな意見である。",
+    "category": "new_business_idea",
+    "sentiment": "positive"
+  },
+  {
+    "id": "74659d48-c025-45eb-a612-bb8be7b2513c",
+    "timestamp": "2026-04-06T22:19:36.689627",
+    "employee_id": "anonymous",
+    "employee_message": "スマホ依存解消のためのAI新規事業案。個人に最適化されたアプローチで生活習慣の改善と生産性向上を目指す。既存の制限機能とは異なる、AIによるパーソナライズされた介入を想定。",
+    "summary": "AIによるパーソナライズされた介入を通じて、スマホ依存の解消と生活習慣・生産性の向上を目指す新規事業の提案。",
+    "category": "new_business_idea",
+    "sentiment": "positive"
+  },
+  {
+    "id": "eb013deb-fad0-462a-9f6f-973de3ba79ed",
+    "timestamp": "2026-04-06T22:23:28.028121",
+    "employee_id": "anonymous",
+    "employee_message": "「ナッジ（誘導）」によって、スマホ中毒から段階的かつ自然に脱却させるAI機能の提案。既存の強制制限ではなく、低生産性な行動を高生産性な行動へシームレスに遷移させるユーザー体験が特徴。",
+    "summary": "ナッジ理論を活用し、スマホ中毒から自然に脱却させて生産的な行動へ誘導するAI機能の提案。",
+    "category": "new_business_idea",
+    "sentiment": "positive"
+  },
+  {
+    "id": "bc67e5aa-2e00-444b-a6d7-5a9ba391ee74",
+    "timestamp": "2026-04-06T22:26:30.901141",
+    "employee_id": "anonymous",
+    "employee_message": "AIエージェントを活用し、ユーザーが事前入力したコンテキストに基づき、スマホ利用中に自動でアプリを遷移させることで行動変容を促す仕組みの提案。早期のプロトタイプ作成と技術検証（アプリ自動遷移）を希望している。",
+    "summary": "AIエージェントを用いてスマホアプリを自動遷移させ行動変容を促す仕組みの提案と、早期の技術検証の要望。",
+    "category": "new_business_idea",
+    "sentiment": "positive"
+  },
+  {
+    "id": "0c753801-a2ce-44d0-82d7-bc4a6ee058be",
+    "timestamp": "2026-04-06T22:28:42.498950",
+    "employee_id": "anonymous",
+    "employee_message": "工数不足で困っているという報告。具体的なプロジェクトや要因を深掘りし、リソース配分の見直しや効率化の検討が必要。",
+    "summary": "工数不足によりプロジェクトの遂行が困難になっており、リソースの再配分や効率化の検討が必要な状況です。",
+    "category": "issue",
+    "sentiment": "negative"
+  },
+  {
+    "id": "614faa9b-046f-40db-af00-5dd7b1b7b99c",
+    "timestamp": "2026-04-06T22:30:04.258570",
+    "employee_id": "anonymous",
+    "employee_message": "特定スキル保持者への負荷集中（属人化）と複数プロジェクト兼任による工数不足。対策として「スキル育成による負荷分散」と「優先度の低いプロジェクトの削減」を提案。",
+    "summary": "特定のスキル保持者への業務集中（属人化）と、複数プロジェクト兼任によるリソース不足が課題となっている。",
+    "category": "issue",
+    "sentiment": "negative"
+  },
+  {
+    "id": "582dc636-42c2-4f59-a514-a630960812e0",
+    "timestamp": "2026-04-06T22:30:04.261123",
+    "employee_id": "anonymous",
+    "employee_message": "特定スキル保持者への負荷集中（属人化）と複数プロジェクト兼任による工数不足。対策として「スキル育成による負荷分散」と「優先度の低いプロジェクトの削減」を提案。",
+    "summary": "属人化を解消するためのスキル育成と、工数確保のための低優先度プロジェクトの削減を提案している。",
+    "category": "improvement_idea",
+    "sentiment": "positive"
+  },
+  {
+    "id": "0e004aae-7e52-4403-a42f-634be9eb82cb",
+    "timestamp": "2026-04-06T22:32:07.395284",
+    "employee_id": "anonymous",
+    "employee_message": "一部のプロジェクトにおいて「自社が取り組むべき理由（競合優位性）」や「将来性」が欠如しているという指摘。",
+    "summary": "一部のプロジェクトにおいて、競合優位性や将来性が欠如しているという課題が指摘されています。",
+    "category": "issue",
+    "sentiment": "negative"
+  },
+  {
+    "id": "6e13305c-2fea-4a79-832d-881092ea3c49",
+    "timestamp": "2026-04-06T22:32:07.399298",
+    "employee_id": "anonymous",
+    "employee_message": "低付加価値なプロジェクトの削減と、コアスキル（ソフト設計・実装）を磨ける案件へのシフトを提案。",
+    "summary": "付加価値の低い案件を削減し、ソフト設計・実装などのコアスキルを向上できる案件へ注力することを提案しています。",
+    "category": "improvement_idea",
+    "sentiment": "positive"
+  },
+  {
+    "id": "4bb78ab5-8658-485b-982e-c9df937cd5fa",
+    "timestamp": "2026-04-06T22:33:58.091718",
+    "employee_id": "anonymous",
+    "employee_message": "ソフトウェア設計スキルを磨くためには、先端技術を用いた新規機能開発などの「攻め」のプロジェクトに注力すべきであるという提案。既存の保守的・低付加価値なプロジェクトから、技術的成長が期待できる領域へのリソースシフトの必要性。",
+    "summary": "技術スキルの向上を目指し、保守的なプロジェクトから先端技術を用いた新規開発へリソースをシフトすべきという提案。",
+    "category": "improvement_idea",
+    "sentiment": "positive"
+  }
+]
